@@ -1,0 +1,8 @@
+{
+  "name": "Relay Changelog",
+  "description": "A Level 2 Release Notes Dashboard built with HTML5, CSS3, and Vanilla JavaScript featuring aesthetic CSS micro-effects, strict client-side validation, skeleton loaders, animated toast notifications, and reduced-motion accessibility.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

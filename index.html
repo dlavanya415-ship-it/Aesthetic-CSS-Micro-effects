@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay Changelog — Release Notes Dashboard</title>
+    <meta
+      name="description"
+      content="A Release Notes Dashboard built with HTML5, CSS3, and Vanilla JavaScript demonstrating aesthetic CSS micro-effects, accessible validation, skeleton loaders, and animated toast notifications."
+    />
+    <meta property="og:title" content="Relay Changelog — Release Notes Dashboard" />
+    <meta
+      property="og:description"
+      content="A Release Notes Dashboard built with HTML5, CSS3, and Vanilla JavaScript demonstrating aesthetic CSS micro-effects, accessible validation, skeleton loaders, and animated toast notifications."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to release feed</a>
+
+    <div class="app-shell">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-header">
+          <a href="#top" class="brand-wordmark">Relay Changelog</a>
+          <button
+            type="button"
+            class="icon-btn mobile-close-btn"
+            id="close-sidebar-btn"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Release views">
+          <div class="nav-section">
+            <h2 class="nav-section-title">Views</h2>
+            <ul class="nav-list" role="list">
+              <li>
+                <button type="button" class="nav-item is-active" data-view="all">
+                  <span>All Releases</span>
+                  <span class="nav-count tabular-nums" id="nav-count-all">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="Feature">
+                  <span>Feature Drops</span>
+                  <span class="nav-count tabular-nums" id="nav-count-feature">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="Improvement">
+                  <span>Improvements</span>
+                  <span class="nav-count tabular-nums" id="nav-count-improvement">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="Fix">
+                  <span>Bug &amp; Hotfix Log</span>
+                  <span class="nav-count tabular-nums" id="nav-count-fix">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="Breaking">
+                  <span>Breaking Changes</span>
+                  <span class="nav-count tabular-nums" id="nav-count-breaking">0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="nav-section">
+            <h2 class="nav-section-title">Channels</h2>
+            <ul class="channel-summary" role="list">
+              <li class="channel-row">
+                <span>Production</span>
+                <span class="tabular-nums" id="channel-count-prod">0</span>
+              </li>
+              <li class="channel-row">
+                <span>Staging</span>
+                <span class="tabular-nums" id="channel-count-staging">0</span>
+              </li>
+              <li class="channel-row">
+                <span>Beta</span>
+                <span class="tabular-nums" id="channel-count-beta">0</span>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="a11y-control">
+            <label for="reduced-motion-toggle" class="a11y-label">
+              <span>Reduced Motion</span>
+              <span class="a11y-hint">Preview accessibility mode</span>
+            </label>
+            <button
+              type="button"
+              id="reduced-motion-toggle"
+              class="switch-btn"
+              role="switch"
+              aria-checked="false"
+              aria-label="Toggle reduced motion preview"
+            >
+              <span class="switch-thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button type="button" id="reset-demo-btn" class="btn btn-ghost btn-sm btn-full">
+            Reset Sample Data
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <!-- Main Workspace -->
+      <div class="workspace" id="top">
+        <!-- 3-Zone Top Header Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn mobile-menu-btn"
+              id="open-sidebar-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <span>Workspace</span>
+              <span aria-hidden="true">/</span>
+              <span>Release Notes</span>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current" id="breadcrumb-current">All Releases</span>
+            </nav>
+          </div>
+
+          <div class="topbar-search">
+            <label for="search-input" class="sr-only">Search release notes</label>
+            <div class="search-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search title, version, or summary..."
+                autocomplete="off"
+              />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-primary" id="focus-composer-btn">
+              <span>New Release</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="main-content" tabindex="-1">
+          <!-- Page Intro & KPI Strip -->
+          <section class="overview-section" aria-labelledby="page-heading">
+            <div class="overview-header">
+              <div>
+                <h1 id="page-heading" class="page-title">Release Notes &amp; Deployment Log</h1>
+                <p class="page-subtitle">
+                  Document shipped features, patch releases, and rollout notes with instant validation and rollout feedback.
+                </p>
+              </div>
+              <div class="overview-actions">
+                <button type="button" class="btn btn-secondary" id="simulate-loading-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                  <span>Refresh Feed</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-strip" role="region" aria-label="Release metrics summary">
+              <div class="kpi-cell">
+                <span class="kpi-label">Total Releases</span>
+                <strong class="kpi-value tabular-nums" id="kpi-total">0</strong>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-label">Production Rollouts</span>
+                <strong class="kpi-value tabular-nums" id="kpi-production">0</strong>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-label">Acknowledgements</span>
+                <strong class="kpi-value tabular-nums" id="kpi-upvotes">0</strong>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-label">Latest Version</span>
+                <strong class="kpi-value mono tabular-nums" id="kpi-latest">—</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Two-Column Workspace -->
+          <div class="dashboard-grid">
+            <!-- Release Notes Feed Column -->
+            <section class="feed-column" aria-labelledby="feed-heading">
+              <div class="feed-toolbar">
+                <h2 id="feed-heading" class="sr-only">Release Feed</h2>
+                <div class="filter-tabs" role="tablist" aria-label="Filter releases by category">
+                  <button type="button" role="tab" class="filter-tab is-active" aria-selected="true" data-filter="all">All</button>
+                  <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="Feature">Feature</button>
+                  <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="Improvement">Improvement</button>
+                  <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="Fix">Fix</button>
+                  <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="Breaking">Breaking</button>
+                </div>
+
+                <div class="channel-select-wrap">
+                  <label for="channel-filter" class="sr-only">Filter by channel</label>
+                  <select id="channel-filter" class="select-input">
+                    <option value="all">All Channels</option>
+                    <option value="Production">Production</option>
+                    <option value="Staging">Staging</option>
+                    <option value="Beta">Beta</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Skeleton Loading Region -->
+              <div id="feed-skeleton" class="feed-list" aria-hidden="true" hidden>
+                <div class="skeleton-card">
+                  <div class="skeleton-line skeleton-meta shimmer"></div>
+                  <div class="skeleton-line skeleton-title shimmer"></div>
+                  <div class="skeleton-line skeleton-body shimmer"></div>
+                  <div class="skeleton-line skeleton-body-short shimmer"></div>
+                  <div class="skeleton-footer">
+                    <div class="skeleton-btn shimmer"></div>
+                    <div class="skeleton-btn shimmer"></div>
+                  </div>
+                </div>
+                <div class="skeleton-card">
+                  <div class="skeleton-line skeleton-meta shimmer"></div>
+                  <div class="skeleton-line skeleton-title shimmer"></div>
+                  <div class="skeleton-line skeleton-body shimmer"></div>
+                  <div class="skeleton-line skeleton-body-short shimmer"></div>
+                  <div class="skeleton-footer">
+                    <div class="skeleton-btn shimmer"></div>
+                    <div class="skeleton-btn shimmer"></div>
+                  </div>
+                </div>
+                <div class="skeleton-card">
+                  <div class="skeleton-line skeleton-meta shimmer"></div>
+                  <div class="skeleton-line skeleton-title shimmer"></div>
+                  <div class="skeleton-line skeleton-body shimmer"></div>
+                  <div class="skeleton-line skeleton-body-short shimmer"></div>
+                  <div class="skeleton-footer">
+                    <div class="skeleton-btn shimmer"></div>
+                    <div class="skeleton-btn shimmer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Status Announcement for Filter / Loading Changes -->
+              <div id="feed-status" class="sr-only" aria-live="polite"></div>
+
+              <!-- Release Cards Container -->
+              <div id="release-list" class="feed-list"></div>
+
+              <!-- Empty State -->
+              <div id="empty-state" class="empty-state" hidden>
+                <svg class="empty-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+                <h3 class="empty-title">No matching release notes</h3>
+                <p class="empty-description">
+                  Try clearing your search or category filter, or publish a new release note from the composer panel.
+                </p>
+                <button type="button" class="btn btn-secondary" id="clear-filters-btn">
+                  Clear Active Filters
+                </button>
+              </div>
+            </section>
+
+            <!-- Publish Release Composer Column -->
+            <aside class="composer-column" aria-labelledby="composer-heading">
+              <div class="composer-panel">
+                <div class="composer-header">
+                  <h2 id="composer-heading" class="composer-title">Publish Release Note</h2>
+                  <p class="composer-subtitle">
+                    All fields are validated client-side before publishing to the live feed.
+                  </p>
+                </div>
+
+                <!-- Form-level ARIA Error Summary -->
+                <div
+                  id="form-alert"
+                  class="form-alert"
+                  role="alert"
+                  aria-live="assertive"
+                  hidden
+                >
+                  <svg class="alert-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span id="form-alert-text"></span>
+                </div>
+
+                <form id="release-form" class="release-form" novalidate>
+                  <!-- Title -->
+                  <div class="form-group">
+                    <div class="label-row">
+                      <label for="input-title" class="form-label">
+                        Release Title <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <span class="char-count tabular-nums" id="count-title">0 / 80</span>
+                    </div>
+                    <div class="input-wrapper">
+                      <input
+                        type="text"
+                        id="input-title"
+                        name="title"
+                        class="text-input"
+                        placeholder="e.g. Zero-downtime schema migration runner"
+                        maxlength="90"
+                        required
+                        aria-required="true"
+                        aria-describedby="hint-title error-title"
+                      />
+                      <span class="input-status-icon" aria-hidden="true"></span>
+                    </div>
+                    <p id="hint-title" class="field-hint">
+                      6–80 characters. Letters, numbers, spaces, and basic punctuation (.,:&amp;()/-).
+                    </p>
+                    <p id="error-title" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <!-- Version & Channel Row -->
+                  <div class="form-row-two">
+                    <div class="form-group">
+                      <label for="input-version" class="form-label">
+                        Version <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <div class="input-wrapper">
+                        <input
+                          type="text"
+                          id="input-version"
+                          name="version"
+                          class="text-input mono"
+                          placeholder="v2.15.0"
+                          maxlength="20"
+                          required
+                          aria-required="true"
+                          aria-describedby="hint-version error-version"
+                        />
+                        <span class="input-status-icon" aria-hidden="true"></span>
+                      </div>
+                      <p id="hint-version" class="field-hint">Format: v2.15.0</p>
+                      <p id="error-version" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="input-channel" class="form-label">
+                        Channel <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="input-channel"
+                        name="channel"
+                        class="select-input full-width"
+                        required
+                        aria-required="true"
+                        aria-describedby="error-channel"
+                      >
+                        <option value="Production">Production</option>
+                        <option value="Staging">Staging</option>
+                        <option value="Beta">Beta</option>
+                      </select>
+                      <p id="error-channel" class="field-error" role="alert" hidden></p>
+                    </div>
+                  </div>
+
+                  <!-- Category -->
+                  <div class="form-group">
+                    <label for="input-category" class="form-label">
+                      Change Category <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="input-category"
+                      name="category"
+                      class="select-input full-width"
+                      required
+                      aria-required="true"
+                      aria-describedby="error-category"
+                    >
+                      <option value="">Select a category...</option>
+                      <option value="Feature">Feature</option>
+                      <option value="Improvement">Improvement</option>
+                      <option value="Fix">Fix</option>
+                      <option value="Breaking">Breaking</option>
+                    </select>
+                    <p id="error-category" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <!-- Author -->
+                  <div class="form-group">
+                    <label for="input-author" class="form-label">
+                      Release Owner <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                      <input
+                        type="text"
+                        id="input-author"
+                        name="author"
+                        class="text-input"
+                        placeholder="e.g. Elena Rostova"
+                        maxlength="50"
+                        required
+                        aria-required="true"
+                        aria-describedby="hint-author error-author"
+                      />
+                      <span class="input-status-icon" aria-hidden="true"></span>
+                    </div>
+                    <p id="hint-author" class="field-hint">
+                      2–40 characters. Letters, spaces, hyphens, or periods only.
+                    </p>
+                    <p id="error-author" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <!-- Summary -->
+                  <div class="form-group">
+                    <div class="label-row">
+                      <label for="input-summary" class="form-label">
+                        Release Summary <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <span class="char-count tabular-nums" id="count-summary">0 / 320</span>
+                    </div>
+                    <div class="input-wrapper">
+                      <textarea
+                        id="input-summary"
+                        name="summary"
+                        class="textarea-input"
+                        rows="4"
+                        placeholder="Describe what changed, affected services, and migration notes if applicable..."
+                        maxlength="340"
+                        required
+                        aria-required="true"
+                        aria-describedby="hint-summary error-summary"
+                      ></textarea>
+                    </div>
+                    <p id="hint-summary" class="field-hint">
+                      20–320 characters. Angle brackets (&lt; &gt;) are disallowed.
+                    </p>
+                    <p id="error-summary" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                      <span class="btn-spinner" aria-hidden="true"></span>
+                      <span class="btn-label">Publish Release Note</span>
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-full" id="reset-form-btn">
+                      Clear Form
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Animated Toast Notification Stack -->
+    <div
+      id="toast-region"
+      class="toast-region"
+      role="region"
+      aria-label="Notifications"
+      aria-live="polite"
+    ></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
